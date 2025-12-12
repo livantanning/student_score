@@ -37,9 +37,11 @@ Future<void> main() async { // 동기 : void main() {
       // 못 찾으면 null, 찾으면 StudentScore 객체
 
       if (top == null) { // top 이 null 이면 학생 데이터가 없다
-        print("학생 데이터가 없습니다.");
-      } else {
-          double avg = top.score.toDouble();
+        print("학생 데이터가 없습니다."); // if 조건이 참일 때 실행
+      } else { // top이 null이 아니라면, if 조건이 거짓일 때 실행
+          double avg = top.score.toDouble(); 
+          // double avg = avg 라는 이름의 실수형 숫자 상자
+          // top.score.toDouble() = top이라는 학생 객체 안에 score라는 값을 실수로 바꾼다는 뜻
           print("우수생 : ${top.name} (평균 점수 : ${avg.toStringAsFixed(1)})");
       }
     } else if (input == '2') { // 사용자가 '2'를 입력 했다면

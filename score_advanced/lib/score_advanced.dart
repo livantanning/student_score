@@ -64,22 +64,47 @@ Future<List<StudentScore>> loadStudentDataAsync( // 동기 : List<StudentScore> 
 }
 
 
-StudentScore? findTopStudent(List<StudentScore> students) {
-  if (students.isEmpty) return null;
+StudentScore? findTopStudent(List<StudentScore> students) {//findTopStudent 라는 이름의 함수를 만드는 것
+  // findTopStudent 함수는 학생 목록(List<StudentScore>)을 받으면, 그 중에서 1등 을 골라서 돌려줌
+  // StudentScore? 에서 ? = 학생이 한명 또는 아무도 없으면 null
+  if (students.isEmpty) return null; //학생이 0명이면 우수생도 없어서 null 반환
+  // if (students.isEmpty) = 학생 목록이 비었니? 라는 질문
 
-  return students.fold<StudentScore>(
-    students.first,
+  return students.fold<StudentScore>( 
+    // students.fold<StudentScore>() = 학생 리스트를 처음부터 끝까지 돌면서 최고학생 1명으로 줄여주는 작업
+    // return = fold가 끝나면 최고학생을 함수의 결과로 돌려주는 역할
+    students.first, // 학생 리스트의 첫 번째 학생
+    // fold는 초기값이 필요 -> 첫 번째 학생을 처음 우수생으로 정해두고 시작
     (currentTop, student) =>
         student.score > currentTop.score ? student : currentTop,
+        // fold의 비교 규칙 : currentTop = 최근 최고였던 학생, student = 비교할 학생))
+        // student.score > currentTop.score = 새 학생 점수가 더 높으면 높은 학생으로 교체
+        // 조건식 : ? student : currentTop, = 참이면 student, 거짓이면 currentTop
+        //  ㄴ> 새 학생 점수가 크면 새 학생이 우수생 그렇지 않으면 기존 학생이 우수생
+        // fold는 위 작업을 학생 수 만큼 반복, 최고 점수 1명만 남기게 됨
   );
 }
 
 double calculateOverallAverage(List<StudentScore> students) {
-  if (students.isEmpty) return 0.0;
+  // double calculateOverallAverage 라는 함수 이름
+  // 학생들 목록을 받아서 전체 평균점수를 double로 돌려줌
+  if (students.isEmpty) return 0.0; // 학생이 없으면 평균이 없으니까 0.0을 돌려줌
     final scores = students.map((s) => s.score).toList();
+    // students = 학생 객체들이 들어 있는 리스트
+    // students.map((s) => s.score = 학생 리스트를 돌면서 각 학생 s의 s.score만 꺼내서 새로운 흐름을 만듬
+    // 예시) 학생들: [홍길동(90), 김철수(80), 이영희(85)]
+    //     map 후: [90, 80, 85]
+    // toList() = 이 흐름을 진짜 리스트로 만들기
+
     final total = scores.fold<int>(0, (sum, score) => sum + score);
+    // scores 리스트 안에는 점수들만 들어있는 상태
+    // fold<int>(0,) = 처음 값 0에서 시작, 점수를 더해나가자는 뜻
+    // sum = 지금까지 더한 합계, score = 지금 새로 더하려는 점수
+    // total = 결과적으로 모든 학생 점수를 다 더한 값
 
     return total / scores.length;
+    // 평균 = 총합 / 개수
+    // scores.length = 점수의 갯수 = 학생 수
 }
 // Future<void> saveResults(String filepath, String content) async { // 동기 : void saveResults(String filepath, String content) {
   // saveResults = 결과를 저장한다라는 기능의 함수
